@@ -1,10 +1,14 @@
 import { isObject } from '@tarojs/shared'
 
 import { handleArrayFindPolyfill, handleArrayIncludesPolyfill } from './array'
+import { handleGlobalThisPolyfill } from './globalThis'
 import { handleIntersectionObserverPolyfill } from './intersection-observer'
 import { handleObjectAssignPolyfill, handleObjectDefinePropertyPolyfill, handleObjectEntriesPolyfill } from './object'
 
 function handlePolyfill () {
+  // 为所有非web平台添加globalThis支持
+  handleGlobalThisPolyfill()
+  
   if (process.env.SUPPORT_TARO_POLYFILL === 'enabled' || process.env.SUPPORT_TARO_POLYFILL === 'Object' || process.env.SUPPORT_TARO_POLYFILL === 'Object.assign') {
     handleObjectAssignPolyfill()
   }

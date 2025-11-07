@@ -208,7 +208,7 @@ export function createReactApp (
       container.id = appId
       appContainer?.appendChild(container)
     }
-    if ((react.version || '').startsWith('18')) {
+    if ((react.version || '').startsWith('18') || (react.version || '').startsWith('19')) {
       const root = ReactDOM.createRoot((container as unknown as Element))
       root.render?.(h(AppWrapper))
     } else {
